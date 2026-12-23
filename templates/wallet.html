@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wallet — ANN</title>
+    <link rel="stylesheet" href="{% static 'ANN.css' %}">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+<meta name="theme-color" content="#1a73e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+</head>
+<body>
+  <div class="app-container">
+    <div class="mainhead">
+      <a href="{% url 'main' %}" class="ps-back">&lt; back</a>
+      <a href="{% url 'profile' %}" class="avartar-link">
+    <div class="avartar">
+    {% if user.profile.avatar %}
+      <img src="{{ user.profile.avatar.url }}" alt="profile" class="avartar-img">
+    {% else %}
+      👤
+    {% endif %}
+  </div>
+    </a>
+    </div>
+    <div class="wallet-card">
+      <span class="small-text">wallet balance</span>
+      <div class="wallet-balance">₦{{ wallet.balance }}</div>
+    </div>
+    <div class="main-btn">
+      <a href="{% url 'deposite' %}"><button class="gst-btn">Deposit</button></a>
+      <a href="{% url 'transaction' %}"><button class="gst-btn">History</button></a>
+    </div>
+<div class="main-ads-title">recent transactions</div>
+<div class="tx-scroll">
+{% for tx in transactions %}
+ <a href="{% url 'receipt' tx.id %}?next={% url 'wallet' %}" class="tx-link">
+<div class="plan-card">
+    <div class="plan-info">
+        <div class="plan-name">{{ tx.description }}</div>
+        <div class="text-muted2">{{ tx.created_at|date:"d M Y, H:i" }}</div>
+    </div>
+    <div class="plan-price">₦{{ tx.amount }}</div>
+</div>
+</a>
+{% empty %}
+<p class="text-muted2">No transactions yet.</p>
+{% endfor %}
+  </div>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register("{% static 'sw.js' %}");
+  }
+</script>
+</body>
+</html>

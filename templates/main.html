@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ANN main dashboard</title>
+	<link rel="stylesheet" href="{% static 'ANN.css' %}">
+  <link rel="manifest" href="{% static 'manifest.json' %}">
+<meta name="theme-color" content="#1a73e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+</head>
+<body>
+  <div class="app-container">
+  	<div class="mainhead">
+  		<div class="greeting">
+  			<span class="text-muted2">Good morning<br></span>
+  		{{ request.user.first_name }}
+  	</div>
+  	<a href="{% url 'profile' %}" class="avartar-link">
+  	<div class="avartar">
+    {% if user.profile.avatar %}
+      <img src="{{ user.profile.avatar.url }}" alt="profile" class="avartar-img">
+    {% else %}
+      👤
+    {% endif %}
+  </div>
+  	</a>
+  </div>
+  	<div class="wallet-card">
+  		<span class="small-text">wallet balance</span>
+  		<div class="wallet-balance">₦{{ wallet.balance }}</div>
+  	</div>
+  	<div class="main-btn">
+  	<a href="{% url 'purchased' %}"><button class="gst-btn">data</button></a>
+  	<a href="{% url 'airtime' %}"><button class="gst-btn">airtime</button></a>
+  	<a href="{% url 'deposite' %}"><button class="gst-btn">Deposite</button></a>
+    <a href="{% url 'bills' %}"><button class="gst-btn">bills</button></a>
+  </div>
+  	<div class="main-ads-title">popular data plans at our cost</div>
+  	<div class="plan-card">
+  		<div class="plan-info">
+  			<div class="plan-icon"></div>
+  			<div class="plan-name">MTN 1gb</div>
+  			<div class="text-muted2">7days . SME</div>
+  		</div>
+  		    <div class="plan-price">#395</div>
+  	</div>
+  	<div class="plan-card">
+  		<div class="plan-info">
+  			<div class="plan-icon"></div>
+  			<div class="plan-name">AIRTEL 1gb</div>
+  			<div class="text-muted2">30days . CG</div>
+  		</div>
+  		<div class="plan-price">#786</div>
+  	</div>
+  	<div class="plan-card">
+  		<div class="plan-info">
+  			<div class="plan-icon"></div>
+  			<div class="plan-name">GLO 1gb</div>
+  			<div class="text-muted2">months . GIFTING</div>
+  		</div>
+  		<div class="plan-price">#490</div>
+  	</div>
+  	<div class="wallet-btn">
+  		<a href="{% url 'wallet' %}"><button class="gst-btn">wallet</button></a>
+  		<a href="{% url 'transaction' %}"><button class="gst-btn">trasaction</button></a>
+  	</div>
+  </div>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register("{% static 'sw.js' %}");
+  }
+</script>
+</body>
+</html>

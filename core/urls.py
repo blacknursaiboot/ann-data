@@ -1,0 +1,30 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.start, name='start'),
+    path('welcome/', views.welcome, name='welcome'),
+    path('get-started/', views.get_started, name='get_started'),
+    path('sign-in/', views.sign_in, name='sign_in'),
+    path('sign-up/', views.sign_up, name='sign_up'),
+    path('main/', views.main, name='main'),
+    path('purchased/', views.purchased, name='purchased'),
+    path('passkey/', views.passkey_page, name='passkey'),
+    path('request/', views.request_page, name='request'),
+    path('profile/', views.profile, name='profile'),
+    path('deposite/', views.deposite, name='deposite'),
+    path('deposite/create-account/', views.create_virtual_account, name='create_virtual_account'),
+    path('logout/', views.logout_view, name='logout'),
+    path('wallet/', views.wallet, name='wallet'),
+    path('transaction/', views.transaction, name='transaction'),
+    path('receipt/<int:tx_id>/', views.receipt, name='receipt'),
+    path('edit-profile/', views.edit_profile, name='edit_profile'),
+    path('bills/', views.bills, name='bills'),
+    path('airtime/', views.airtime, name='airtime'),
+    path('data-plans/', views.data_plans, name='data_plans'),
+    path('notifications/', views.notifications, name='notifications'),
+    path('buy-data/', views.buy_data, name='buy_data'),
+    path('set-pin/', views.set_pin, name='set_pin'),
+    path('verify-pin/', views.verify_pin, name='verify_pin'),
+    path('webhooks/flutterwave/', views.flutterwave_webhook, name='flutterwave_webhook'),
+]

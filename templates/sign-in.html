@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sign-in with ANN</title>
+    <link rel="stylesheet" href="{% static 'ANN.css' %}"><link rel="manifest" href="{% static 'manifest.json' %}">
+<meta name="theme-color" content="#1a73e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+</head>
+<body>
+  <div class="app-container">
+    <div class="welcome-icon si-icon">A</div>
+    <h1 class="text-muted">ANN</h1>
+    <p class="si-text">have affordable data with ANN</p>
+
+    {% if messages %}
+      {% for message in messages %}
+        <p class="text-muted2" style="color: red; text-align: center;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'sign_in' %}">
+      {% csrf_token %}
+
+      <div class="si-form">
+        <label>username</label>
+        <input type="text" name="username" class="si-i-field" placeholder="billy47" required>
+      </div>
+
+      <div class="si-form">
+        <label>passkey</label>
+        <input type="password" id="password" name="password" class="si-i-field" placeholder="*****" required> 
+        <button type="button" class="eye-btn" onclick="togglePassword('password', this)">👁</button>
+      </div>
+
+      <button type="submit" class="si-login">login</button>
+    </form>
+
+    <p class="si-text">Don't have existing account <a href="{% url 'sign_up' %}" class="si-su-link">sign-up</a></p>
+  </div>
+  <script src="{% static 'js/app.js' %}"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register("{% static 'sw.js' %}");
+  }
+</script>
+</body>
+</html>

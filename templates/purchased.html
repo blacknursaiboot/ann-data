@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>purchased data & airtel</title>
+	<link rel="stylesheet" href="{% static 'ANN.css' %}">
+  <link rel="manifest" href="{% static 'manifest.json' %}">
+<meta name="theme-color" content="#1a73e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+</head>
+<body>
+  <div class="app-container">
+  	<div class="p-greet">
+  <a href="{% url 'main' %}" class="ps-back">&lt; back</a>
+  <button class="p-balance">₦{{ wallet.balance }}</button>
+</div>
+
+{% if messages %}
+  {% for message in messages %}
+    <p style="color: red;">{{ message }}</p>
+  {% endfor %}
+{% endif %}
+
+<form method="POST" action="{% url 'buy_data' %}">
+  {% csrf_token %}
+
+  <div class="p-input">
+    <input type="tel" name="phone" class="p-in" placeholder="Enter phone number" required>
+  </div>
+
+  <div class="form">
+    <label>Select plan</label>
+    <select name="plan_id" class="su-input" required>
+      {% for plan in plans %}
+      <option value="{{ plan.id }}">{{ plan.network }} {{ plan.name }} — ₦{{ plan.price }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <button type="submit" class="p-btn">Buy</button>
+</form>
+  </div>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register("{% static 'sw.js' %}");
+  }
+</script>
+</body>
+</html>

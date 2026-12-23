@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>sign-up with ANN</title>
+	<link rel="stylesheet" href="{% static 'ANN.css' %}"><link rel="manifest" href="{% static 'manifest.json' %}">
+<meta name="theme-color" content="#1a73e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+</head>
+<body>
+  <div class="app-container">
+  	<div class="welcome-icon su-icon">A</div>
+    <h1 class="text-muted">ANN</h1>
+    <p class="tagline wt1">Buy cheap data for all networks</p>
+   {% if messages %}
+  {% for message in messages %}
+    <p class="text-muted2" style="color: red;">{{ message }}</p>
+  {% endfor %}
+{% endif %}
+
+    <form method="POST" action="{% url 'sign_up' %}">
+      {% csrf_token %}
+
+      <div class="form">
+        <label>firstname</label>
+        <input type="text" name="firstname" placeholder="billy" class="su-input" required>
+      </div>
+
+      <div class="form">
+        <label>surname</label>
+        <input type="text" name="surname" placeholder="saiboot" class="su-input" required>
+      </div>
+
+      <div class="form">
+        <label>phone number</label>
+        <input type="tel" name="phone" placeholder="0902*******" class="su-input" required>
+      </div>
+
+      <div class="form">
+    <label>passkey</label>
+    <div class="password-wrap">
+        <input type="password" name="password" id="signup-password" class="su-input" placeholder="******" minlength="6" required>
+        <button type="button" class="eye-btn" onclick="togglePassword('signup-password', this)">👁</button>
+    </div>
+</div>
+
+<div class="form">
+    <label>confirm passkey</label>
+    <div class="password-wrap">
+        <input type="password" name="confirm_password" id="signup-confirm" class="su-input" placeholder="******" minlength="6" required>
+        <button type="button" class="eye-btn" onclick="togglePassword('signup-confirm', this)">👁</button>
+    </div>
+</div>
+
+      <div class="form">
+        <label>username</label>
+        <input type="text" name="username" id="password" placeholder="billy@47" class="su-input" minlength="6" required>
+      </div>
+
+      <button type="submit" class="si-login">sign-up</button>
+    </form>
+
+    <p class="su-text">Already have an account <a href="{% url 'sign_in' %}" class="si-su-link">sign-in</a></p>
+  </div>
+  <script src="{% static 'js/app.js' %}"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register("{% static 'sw.js' %}");
+  }
+</script>
+</body>
+</html>

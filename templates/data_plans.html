@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Plans — ANN</title>
+    <link rel="stylesheet" href="{% static 'ANN.css' %}">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+<meta name="theme-color" content="#1a73e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+</head>
+<body>
+  <div class="app-container">
+    <div class="mainhead">
+      <a href="{% url 'purchased' %}" class="ps-back">&lt; back</a>
+    </div>
+    <div class="main-ads-title">MTN plans</div>
+    {% for plan in plans %}
+    <div class="plan-card">
+      <div class="plan-info">
+        <div class="plan-name">{{ plan.name }}</div>
+        <div class="text-muted2">{{ plan.duration }} · {{ plan.type }}</div>
+      </div>
+      <div class="plan-price">₦{{ plan.price }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register("{% static 'sw.js' %}");
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Airtime — ANN</title>
+    <link rel="stylesheet" href="{% static 'ANN.css' %}">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+<meta name="theme-color" content="#1a73e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+</head>
+<body>
+  <div class="app-container">
+   <div class="mainhead">
+  <a href="{% url 'main' %}" class="ps-back">&lt; back</a>
+  <button class="p-balance">₦{{ wallet.balance }}</button>
+</div>
+
+{% if messages %}
+  {% for message in messages %}
+    <p style="color: red;">{{ message }}</p>
+  {% endfor %}
+{% endif %}
+
+<form method="POST" action="{% url 'airtime' %}">
+  {% csrf_token %}
+
+  <div class="p-icons">
+    <label class="b-label"><input type="radio" name="network" value="MTN" required> MTN</label>
+    <label class="b-label"><input type="radio" name="network" value="AIRTEL"> AIRTEL</label>
+    <label class="b-label"><input type="radio" name="network" value="GLO"> GLO</label>
+    <label class="b-label"><input type="radio" name="network" value="9MOBILE"> 9MOBILE</label>
+  </div>
+
+  <div class="p-input">
+    <input type="tel" name="phone" class="p-in" placeholder="Enter phone number" required>
+    <input type="number" name="amount" class="p-in" placeholder="Enter amount (₦)" min="100" required>
+  </div>
+
+  <button type="submit" class="p-btn">Buy Airtime</button>
+</form>
+  </div>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register("{% static 'sw.js' %}");
+  }
+</script>
+</body>
+</html>

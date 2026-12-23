@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>profile</title>
+	<link rel="stylesheet" href="{% static 'ANN.css' %}">
+  <link rel="manifest" href="{% static 'manifest.json' %}">
+<meta name="theme-color" content="#1a73e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+</head>
+<body>
+  <div class="app-container">
+  	<a href="{% url 'edit_profile' %}" class="profile-photo-link"></a>
+  	<div class="profile-photo">
+  		{% if user.profile.avatar %}
+    <img src="{{ user.profile.avatar.url }}" alt="profile" class="avartar-img">
+  {% else %}
+    👤
+  {% endif %}
+  	</div>
+  	<div class="profile-details">
+  		<p class="text-muted2">name:</p>
+<div class="profile-item">{{ user.first_name }} {{ user.last_name }}</div>
+<p class="text-muted2">username:</p>
+<div class="profile-item">{{ user.username }}</div>
+<p class="text-muted2">email:</p>
+<div class="profile-item">{{ user.email }}</div>
+
+  <p class="text-muted2">phone number:</p>
+  <div class="profile-item">{{ profile.phone|default:"Not set" }}</div>
+  	</div>
+  	<div class="profile-btns">
+  		<a href="{% url 'edit_profile' %}" class="gst-btn">Edit</a>
+  		<a href="{% url 'main' %}" class="gst-btn">Done</a>
+  		<a href="{% url 'logout' %}" class="gst-btn">Logout</a>
+  		<a href="{% url 'set_pin' %}" class="gst-btn">Set PIN</a>
+  	</div>
+  </div>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register("{% static 'sw.js' %}");
+  }
+</script>
+</body>
+</html>
