@@ -27,7 +27,7 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-e0a&nffd-vl3l(4a7s1x$
 # SECURITY WARNING: don't run with debug turned on in production!
 
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['anndatasub.railway.app', 'anndatasub.onrender.com']
 
 
 
@@ -142,7 +142,7 @@ LOGIN_URL = 'sign_in'
 VTPASS_API_KEY = 'your_api_key_here'
 VTPASS_PUBLIC_KEY = 'your_public_key_here'
 VTPASS_SECRET_KEY = 'your_secret_key_here'
-VTPASS_SANDBOX = True   # False when you go live
+VTPASS_SANDBOX = True  # False when you go live
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
